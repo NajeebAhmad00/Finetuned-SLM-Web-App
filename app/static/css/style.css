@@ -1,0 +1,451 @@
+/* =========================================================
+   Global
+   ========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #0f1117;
+    --surface: #171a21;
+    --surface-light: #1e222b;
+    --border: #2a2f3a;
+
+    --text: #f1f3f5;
+    --text-muted: #9299a6;
+
+    --accent: #6366f1;
+    --accent-hover: #5558e8;
+
+    --user-message: #2f3542;
+    --assistant-message: #1b1f27;
+
+    --danger: #ef4444;
+}
+
+html,
+body {
+    margin: 0;
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+}
+
+
+/* =========================================================
+   Login / Signup
+   ========================================================= */
+
+body:has(.login-container) {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 420px;
+    padding: 36px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+.login-container h1 {
+    margin: 0 0 8px;
+
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.login-container > p {
+    margin: 0 0 28px;
+
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+.login-container form > div {
+    margin-bottom: 20px;
+}
+
+.login-container label {
+    display: block;
+    margin-bottom: 8px;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.login-container input {
+    width: 100%;
+    padding: 12px 14px;
+
+    background: var(--surface-light);
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    outline: none;
+    font-size: 15px;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.login-container input::placeholder {
+    color: #686f7c;
+}
+
+.login-container input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+.login-container button {
+    width: 100%;
+    padding: 12px 16px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: var(--accent);
+    color: white;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.1s ease;
+}
+
+.login-container button:hover {
+    background: var(--accent-hover);
+}
+
+.login-container button:active {
+    transform: translateY(1px);
+}
+
+.login-container form + p {
+    margin-top: 24px;
+    margin-bottom: 0;
+
+    text-align: center;
+    font-size: 14px;
+}
+
+.login-container a {
+    color: #818cf8;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.login-container a:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================================
+   Messages / Errors
+   ========================================================= */
+
+#login-message,
+#signup-message {
+    margin-top: -4px;
+    margin-bottom: 16px;
+
+    color: #f87171;
+
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   Chat Container
+   ========================================================= */
+
+.chat-container {
+    width: min(100%, 1100px);
+    height: 92vh;
+
+    display: flex;
+    flex-direction: column;
+
+    margin: 0 auto;
+}
+
+
+/* =========================================================
+   Chat Header
+   ========================================================= */
+
+.chat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 20px 24px;
+
+    border-bottom: 1px solid var(--border);
+
+    background: var(--surface);
+}
+
+.chat-header h1 {
+    margin: 0;
+
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.chat-header p {
+    margin: 5px 0 0;
+
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   Logout
+   ========================================================= */
+
+#logout-button {
+    padding: 9px 15px;
+
+    background: transparent;
+    color: var(--text-muted);
+
+    border: 1px solid var(--border);
+    border-radius: 7px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        color 0.2s ease,
+        border-color 0.2s ease,
+        background 0.2s ease;
+}
+
+#logout-button:hover {
+    color: var(--text);
+    background: var(--surface-light);
+    border-color: #3a404d;
+}
+
+
+/* =========================================================
+   Chat Messages
+   ========================================================= */
+
+.chat-messages {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 20px 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-messages .message:first-child {
+    margin-top: auto;
+}
+
+/* Scrollbar */
+
+.chat-messages::-webkit-scrollbar {
+    width: 7px;
+}
+
+.chat-messages::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.chat-messages::-webkit-scrollbar-thumb {
+    background: #303541;
+    border-radius: 10px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb:hover {
+    background: #3c424f;
+}
+
+
+/* =========================================================
+   Message Bubbles
+   ========================================================= */
+
+.message {
+    max-width: min(75%, 700px);
+
+    padding: 12px 16px;
+    margin-bottom: 14px;
+
+    border-radius: 12px;
+
+    line-height: 1.55;
+    font-size: 15px;
+
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+}
+
+.user-message {
+    margin-left: auto;
+
+    background: var(--user-message);
+    color: var(--text);
+
+    border-bottom-right-radius: 4px;
+}
+
+.assistant-message {
+    margin-right: auto;
+
+    background: var(--assistant-message);
+    color: #dfe3e8;
+
+    border: 1px solid var(--border);
+    border-bottom-left-radius: 4px;
+}
+
+
+/* =========================================================
+   Chat Input
+   ========================================================= */
+
+.chat-input-container {
+    display: flex;
+    gap: 10px;
+
+    padding: 16px 20px;
+
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+}
+
+.chat-input-container input {
+    flex: 1;
+
+    min-width: 0;
+
+    padding: 13px 15px;
+
+    background: var(--surface-light);
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    outline: none;
+
+    font-size: 15px;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.chat-input-container input::placeholder {
+    color: #6f7682;
+}
+
+.chat-input-container input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+}
+
+.chat-input-container button {
+    padding: 0 20px;
+
+    border: none;
+    border-radius: 9px;
+
+    background: var(--accent);
+    color: white;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.1s ease;
+}
+
+.chat-input-container button:hover {
+    background: var(--accent-hover);
+}
+
+.chat-input-container button:active {
+    transform: translateY(1px);
+}
+
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+    .chat-container {
+        width: 100%;
+        height: 100vh;
+    }
+
+    .chat-header {
+        padding: 16px;
+    }
+
+    .chat-messages {
+        padding: 20px 14px;
+    }
+
+    .chat-input-container {
+        padding: 12px;
+    }
+
+    .message {
+        max-width: 85%;
+    }
+
+    .login-container {
+        padding: 28px 22px;
+    }
+}
+
+@media (max-width: 450px) {
+
+    .chat-header h1 {
+        font-size: 18px;
+    }
+
+    #logout-button {
+        padding: 8px 11px;
+    }
+
+    .chat-input-container button {
+        padding: 0 15px;
+    }
+}

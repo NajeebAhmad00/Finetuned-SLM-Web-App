@@ -1,0 +1,11 @@
+/app/__pycache__
+/app/api/__pycache__
+/app/core/__pycache__
+/app/database/__pycache__
+/app/model/__pycache__
+/app/schemas/__pycache__
+/app/schemas/user.py
+/app/__pycache__
+/models/
+/.env
+/test.ipynb

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LLM Web App - Chat</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', path='css/style.css') }}">
+    <script defer src="{{ url_for('static', path='js/app.js') }}"></script>
+</head>
+
+<body>
+
+    <div class="chat-container">
+
+        <header class="chat-header">
+            <div>
+                <h1>LLM Web App</h1>
+                <p>Hello, {{ user.username }}</p>
+            </div>
+
+            <button id="logout-button">Logout</button>
+        </header>
+
+        <main id="chat-messages" class="chat-messages">
+            <div class="message assistant-message">
+                Hello! How can I help you?
+            </div>
+        </main>
+
+        <form id="chat-form" class="chat-input-container">
+
+            <input
+                type="text"
+                id="chat-input"
+                placeholder="Type your message..."
+                autocomplete="off"
+                required
+            >
+
+            <button type="submit">
+                Send
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>
