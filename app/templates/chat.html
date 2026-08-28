@@ -3,47 +3,51 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>LLM Web App - Chat</title>
-
     <link rel="stylesheet" href="{{ url_for('static', path='css/style.css') }}">
     <script defer src="{{ url_for('static', path='js/app.js') }}"></script>
 </head>
 
 <body>
 
-    <div class="chat-container">
+    <div class="app-container">
 
-        <header class="chat-header">
-            <div>
-                <h1>LLM Web App</h1>
-                <p>Hello, {{ user.username }}</p>
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Chats</h2>
+                <button id="new-chat-button">+ New</button>
             </div>
+            <ul id="conversation-list" class="conversation-list"></ul>
+        </aside>
 
-            <button id="logout-button">Logout</button>
-        </header>
+        <div class="chat-container">
 
-        <main id="chat-messages" class="chat-messages">
-            <div class="message assistant-message">
-                Hello! How can I help you?
-            </div>
-        </main>
+            <header class="chat-header">
+                <div>
+                    <h1>LLM Web App</h1>
+                    <p>Hello, {{ user.username }}</p>
+                </div>
+                <button id="logout-button">Logout</button>
+            </header>
 
-        <form id="chat-form" class="chat-input-container">
+            <main id="chat-messages" class="chat-messages">
+                <div class="message assistant-message">
+                    Select a conversation or start a new one.
+                </div>
+            </main>
 
-            <input
-                type="text"
-                id="chat-input"
-                placeholder="Type your message..."
-                autocomplete="off"
-                required
-            >
+            <form id="chat-form" class="chat-input-container">
+                <input
+                    type="text"
+                    id="chat-input"
+                    placeholder="Type your message..."
+                    autocomplete="off"
+                    required
+                >
+                <button type="submit">Send</button>
+            </form>
 
-            <button type="submit">
-                Send
-            </button>
-
-        </form>
+        </div>
 
     </div>
 

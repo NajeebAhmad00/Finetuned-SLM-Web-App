@@ -29,6 +29,9 @@ templates = Jinja2Templates(directory='app/templates')
 
 @app.get('/')
 def login_page(request: Request):
+    if request.session.get('user_id'):
+        return RedirectResponse(url='/chat', status_code=303)
+    
     return templates.TemplateResponse(
         request=request,
         name='login.html'
@@ -36,6 +39,9 @@ def login_page(request: Request):
 
 @app.get('/signup')
 def signup(request: Request):
+    if request.session.get('user_id'):
+            return RedirectResponse(url='/chat', status_code=303)
+        
     return templates.TemplateResponse(
         request=request,
         name='signup.html'
