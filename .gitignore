@@ -1,11 +1,46 @@
-/app/__pycache__
-/app/api/__pycache__
-/app/core/__pycache__
-/app/database/__pycache__
-/app/model/__pycache__
-/app/schemas/__pycache__
-/app/schemas/user.py
-/app/__pycache__
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Python virtual environments
+venv/
+.venv/
+env/
+
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+
+# Local model weights and training artifacts
 /models/
-/.env
-/test.ipynb
+/training/
+*.pth
+*.pt
+*.safetensors
+*.onnx
+*.ckpt
+
+# Notebooks
+*.ipynb
+.ipynb_checkpoints/
+
+# Test and coverage output
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# Logs
+*.log
+
+# Local editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

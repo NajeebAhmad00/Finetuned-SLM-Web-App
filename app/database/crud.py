@@ -122,7 +122,6 @@ def get_messages_by_conversation(conversation_id: int):
         connection.close()
 
 def get_recent_messages(conversation_id: int, limit: int = 20):
-    """Fetch the latest messages, returned in chronological order for the model."""
     connection = get_connection()
 
     try:

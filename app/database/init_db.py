@@ -1,5 +1,3 @@
-"""Create missing app tables in the database selected by get_connection()."""
-
 from pathlib import Path
 
 from app.database.connection import get_connection
