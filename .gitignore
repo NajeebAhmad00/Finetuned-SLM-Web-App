@@ -15,6 +15,7 @@ __pycache__/
 # Local model weights and training artifacts
 /models/
 /training/
+/tests/
 *.pth
 *.pt
 *.safetensors
