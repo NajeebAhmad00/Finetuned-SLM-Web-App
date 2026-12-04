@@ -131,7 +131,8 @@ if (chatForm) {
             const data = await res.json()
 
             if (!res.ok || data.error) {
-                throw new Error(data.error || 'Chat request failed.')
+                // throw new Error(data.error || 'Chat request failed.')
+                appendMessage('assistant', err.message || 'Something went wrong.')
             }
 
             appendMessage('assistant', data.response)
@@ -139,7 +140,7 @@ if (chatForm) {
             await loadConversations()
         } catch (err) {
             console.error(err)
-            appendMessage('assistant', 'Something went wrong.')
+            appendMessage('assistant', err.message || 'Something went wrong.')
         }
     })
 }

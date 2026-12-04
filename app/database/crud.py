@@ -121,6 +121,27 @@ def get_messages_by_conversation(conversation_id: int):
     finally:
         connection.close()
 
+def get_recent_messages(conversation_id: int, limit: int = 20):
+    """Fetch the latest messages, returned in chronological order for the model."""
+    connection = get_connection()
+
+    try:
+        with connection.cursor() as cursor:
+            cursor.execute(
+                """
+                SELECT id, conversation_id, role, content, created_at
+                FROM messages
+                WHERE conversation_id = %s
+                ORDER BY created_at DESC, id DESC
+                LIMIT %s;
+                """,
+                (conversation_id, limit)
+            )
+            return list(reversed(cursor.fetchall()))
+    finally:
+        connection.close()
+
+
 def delete_conversation(conversation_id: int):
     connection = get_connection()
 

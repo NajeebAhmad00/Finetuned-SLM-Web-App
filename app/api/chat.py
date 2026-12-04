@@ -1,4 +1,5 @@
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, Request, HTTPException
+from groq import APIConnectionError, APIStatusError, RateLimitError
 
 from app.schemas.chat import ChatRequest, CreateConversationRequest
 from app.core.auth import get_current_user
@@ -8,6 +9,7 @@ from app.database.crud import (
     get_conversation_by_user,
     add_message,
     get_messages_by_conversation,
+    get_recent_messages,
     delete_conversation
 )
 
@@ -69,8 +71,23 @@ def chat(data: ChatRequest, request: Request):
             'error': 'Not authenticated'
         }
 
+    history = [
+        {'role': message[2], 'content': message[3]}
+        for message in get_recent_messages(data.conversation_id)
+    ]
     add_message(data.conversation_id, 'user', data.message)
-    response  = generate_response(data.message)
+    try:
+        response = generate_response(data.message, history=history)
+    except RateLimitError:
+        raise HTTPException(
+            status_code=429,
+            detail="AI usage limit reached. Please try again later.",
+        )
+    except (APIConnectionError, APIStatusError):
+        raise HTTPException(
+            status_code=503,
+            detail="AI service is temporarily unavailable.",
+        )
     add_message(data.conversation_id, 'assistant', response)
     return {'response': response}
 
